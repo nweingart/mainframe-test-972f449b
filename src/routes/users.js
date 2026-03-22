@@ -7,7 +7,7 @@ const router = express.Router();
 router.get('/search', (req, res) => {
   const { username } = req.query;
   const db = getDb();
-  const users = db.prepare(`SELECT * FROM users WHERE username = '${username}'`).all();
+  const users = db.prepare('SELECT * FROM users WHERE username = ?').all(username);
   // SECURITY: Leaking password field in response
   res.json(users);
 });
