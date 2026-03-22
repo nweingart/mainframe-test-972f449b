@@ -6,9 +6,11 @@ const router = express.Router();
 // SECURITY: SQL injection — user input concatenated into query
 router.get('/search', (req, res) => {
   const { username } = req.query;
+  if (!username) {
+    return res.status(400).json({ error: 'username query parameter is required' });
+  }
   const db = getDb();
-  const users = db.prepare('SELECT * FROM users WHERE username = ?').all(username);
-  // SECURITY: Leaking password field in response
+  const users = db.prepare('SELECT id, username, email FROM users WHERE username = ?').all(username);
   res.json(users);
 });
 
